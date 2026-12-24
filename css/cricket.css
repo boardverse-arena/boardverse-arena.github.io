@@ -1,0 +1,211 @@
+/* IPL Cricket Auction & Tournament */
+.banner-cricket {
+  background: linear-gradient(135deg, #1e3a8a, #0284c7, #f59e0b);
+  color: #fff;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.crk-arena {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.crk-section {
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.crk-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.crk-host-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.crk-select {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+
+.crk-pool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.crk-pool-card {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.crk-pool-card.selected {
+  border-color: #38bdf8;
+  background: rgba(14, 165, 233, 0.14);
+}
+
+.crk-pool-top { display: flex; justify-content: space-between; align-items: center; }
+.crk-price { font-size: 0.78rem; font-weight: 800; color: var(--accent); }
+
+.crk-role {
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.role-bat { background: rgba(59, 130, 246, 0.25); color: #93c5fd; }
+.role-bowl { background: rgba(239, 68, 68, 0.25); color: #fca5a5; }
+.role-all { background: rgba(34, 197, 94, 0.25); color: #86efac; }
+.role-wk { background: rgba(250, 204, 21, 0.25); color: #fde047; }
+
+.crk-teams-strip { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.crk-team-chip {
+  background: rgba(6, 12, 24, 0.75);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.82rem;
+}
+
+.crk-team-chip.leading {
+  border-color: var(--accent);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.28);
+}
+
+.crk-lot-card {
+  background: radial-gradient(circle at top, rgba(59, 130, 246, 0.18), rgba(6, 12, 24, 0.85));
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 18px;
+  padding: 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.crk-lot-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
+
+.crk-bid-box {
+  display: flex;
+  gap: 28px;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 10px 22px;
+  border-radius: 12px;
+}
+
+.crk-bid-val { font-size: 1.35rem; color: var(--accent); }
+.crk-bid-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+.crk-timer-badge {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.crk-timer-badge.urgent {
+  background: rgba(239, 68, 68, 0.28);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.7);
+}
+
+.crk-matches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 12px;
+}
+
+.crk-match-card {
+  background: rgba(6, 12, 24, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.crk-match-card.finished { border-color: rgba(74, 222, 128, 0.4); }
+.crk-match-top { display: flex; justify-content: space-between; align-items: center; }
+.crk-score-row { display: flex; justify-content: space-between; font-size: 0.94rem; }
+.crk-balls-strip { display: flex; gap: 4px; flex-wrap: wrap; }
+
+.crk-ball {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.ball-n { background: var(--surface-2); color: var(--text); }
+.ball-b { background: #16a34a; color: #fff; }
+.ball-w { background: #dc2626; color: #fff; }
+
+.crk-comm-line { font-size: 0.82rem; color: #cbd5e1; min-height: 20px; }
+.crk-match-btns { display: flex; gap: 6px; margin-top: 4px; }
+
+.crk-table-wrap { overflow-x: auto; }
+.crk-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 6px; }
+.crk-table th, .crk-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+.crk-table tr.qualify-row td:first-child { border-left: 3px solid #22c55e; }
+
+.crk-comments {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.crk-comm-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+.crk-quick-emojis { display: flex; gap: 4px; }
+.crk-comm-input-row { display: flex; gap: 8px; }
+.crk-comm-input-row input {
+  flex: 1;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+.crk-comm-list { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; max-height: 110px; overflow-y: auto; }
+

@@ -1,0 +1,140 @@
+/* Chess Arena & Board */
+.banner-chess {
+  background: linear-gradient(135deg, #475569, #1e293b);
+  color: #f8fafc;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.chess-arena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex: 1;
+  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.1) 0%, rgba(15, 23, 42, 0.9) 70%);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+.chess-bar {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chess-player-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(6, 12, 24, 0.78);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 7px 12px;
+  font-size: 0.88rem;
+}
+
+.chess-player-pill.active-turn {
+  border-color: var(--accent);
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.28);
+}
+
+.chess-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dot-white { background: #f8fafc; }
+.dot-black { background: #0f172a; }
+
+.chess-captured {
+  font-size: 0.95rem;
+  color: var(--muted);
+  letter-spacing: -1px;
+}
+
+.chess-actions-top {
+  display: flex;
+  gap: 8px;
+}
+
+.chess-board {
+  width: min(92vw, 480px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  border: 6px solid #2b1d14;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+}
+
+.chess-sq {
+  border: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sq-light { background: #e2e8f0; }
+.sq-dark { background: #475569; }
+.sq-last { box-shadow: inset 0 0 0 3px rgba(251, 191, 36, 0.55); }
+.sq-selected { background: #3b82f6 !important; }
+.sq-hint { box-shadow: inset 0 0 0 4px #22c55e; }
+.sq-check { background: radial-gradient(circle, #ef4444 25%, #991b1b 100%) !important; }
+
+.sq-legal::after {
+  content: '';
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.sq-capture::after {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  border: 4px solid rgba(239, 68, 68, 0.75);
+}
+
+.chess-piece {
+  font-size: clamp(1.6rem, 6.2vw, 2.55rem);
+  line-height: 1;
+  z-index: 2;
+}
+
+.piece-w {
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 2px #0f172a;
+}
+
+.piece-b {
+  color: #0f172a;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.35);
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.promo-btn {
+  font-size: 2rem;
+  padding: 12px;
+}
+

@@ -1,0 +1,317 @@
+/* UNO Game Table */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: calc(100dvh - 105px);
+}
+
+.uno-table {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  flex: 1;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(59, 130, 246, 0.16) 0%, transparent 55%),
+    radial-gradient(circle at center, #1e293b 0%, #090e1a 82%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5), 0 24px 55px rgba(0, 0, 0, 0.6);
+  border-radius: 28px;
+  padding: 16px;
+  position: relative;
+}
+
+.uno-opponents {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.opponent-pill {
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  min-width: 115px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.opponent-pill.active-turn {
+  border-color: var(--accent);
+  box-shadow: 0 0 16px rgba(250, 204, 21, 0.28);
+  transform: translateY(-2px);
+}
+
+.opponent-name {
+  font-weight: 700;
+  font-size: 0.86rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.opponent-cards {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.uno-badge {
+  background: var(--uno-red);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.uno-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px 0;
+}
+
+.status-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.86rem;
+}
+
+.color-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.8);
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot-red { background: var(--uno-red); }
+.dot-yellow { background: var(--uno-yellow); }
+.dot-green { background: var(--uno-green); }
+.dot-blue { background: var(--uno-blue); }
+
+.piles-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.draw-pile-btn {
+  width: 86px;
+  height: 126px;
+  border-radius: 12px;
+  border: 3px solid #fff;
+  background: linear-gradient(145deg, #1e293b, #090d16);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5);
+  transition: transform 0.15s ease;
+}
+
+.draw-pile-btn:hover:not(:disabled) {
+  transform: translateY(-4px);
+}
+
+.draw-pile-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.draw-pile-oval {
+  background: var(--uno-red);
+  color: var(--accent);
+  font-weight: 900;
+  font-size: 0.95rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  transform: rotate(-18deg);
+}
+
+.draw-pile-count {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.event-banner {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+  text-align: center;
+  max-width: 92%;
+}
+
+/* UNO Cards */
+.uno-card {
+  width: 86px;
+  height: 126px;
+  border-radius: 12px;
+  border: 3px solid #fff;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: #fff;
+  user-select: none;
+  flex-shrink: 0;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+}
+
+.uno-card.red { background: linear-gradient(155deg, #f87171, #dc2626); }
+.uno-card.yellow { background: linear-gradient(155deg, #fde047, #ca8a04); color: #111827; }
+.uno-card.green { background: linear-gradient(155deg, #4ade80, #16a34a); }
+.uno-card.blue { background: linear-gradient(155deg, #60a5fa, #2563eb); }
+.uno-card.wild {
+  background: conic-gradient(var(--uno-red) 0 90deg, var(--uno-blue) 90deg 180deg, var(--uno-yellow) 180deg 270deg, var(--uno-green) 270deg 360deg);
+}
+
+.uno-card-inner {
+  width: 64px;
+  height: 92px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.22);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.uno-card.yellow .uno-card-inner {
+  background: rgba(255, 255, 255, 0.35);
+  text-shadow: none;
+}
+
+.uno-card-corner {
+  position: absolute;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.uno-card-corner.tl { top: 5px; left: 7px; }
+.uno-card-corner.br { bottom: 5px; right: 7px; transform: rotate(180deg); }
+
+.uno-player-zone {
+  background: rgba(6, 12, 24, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.turn-pill {
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.turn-pill.my-turn {
+  background: rgba(250, 204, 21, 0.2);
+  color: var(--accent);
+  border: 1px solid rgba(250, 204, 21, 0.5);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.hand-scroll {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 14px 6px 8px;
+  scrollbar-width: thin;
+}
+
+.hand-card {
+  cursor: pointer;
+}
+
+.hand-card.playable:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.6);
+}
+
+.hand-card.unplayable {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .view {
+    padding: 12px 10px;
+  }
+
+  .uno-table {
+    padding: 10px;
+  }
+
+  .uno-card, .draw-pile-btn {
+    width: 72px;
+    height: 108px;
+  }
+
+  .uno-card-inner {
+    width: 52px;
+    height: 76px;
+    font-size: 1.25rem;
+  }
+
+  .piles-row {
+    gap: 16px;
+  }
+
+  .opponent-pill {
+    min-width: 96px;
+    padding: 6px 8px;
+  }
+}
+
